@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Karandeep Singh — VAPT &amp; Offensive Security</title>
+<meta name="description" content="Karandeep Singh — Cybersecurity undergraduate specializing in Penetration Testing &amp; Vulnerability Assessment (VAPT)." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛰️</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="scanlines"></div>
+<div class="vignette"></div>
+<div id="cursor-mark"><span>!</span></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="soleGrad" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ff8a93"/>
+      <stop offset="45%" stop-color="var(--red)"/>
+      <stop offset="100%" stop-color="#8a1622"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<!-- =========================================================
+     INTRO — CCTV SURVEILLANCE SEQUENCE
+     ========================================================= -->
+<div id="intro">
+  <div class="intro-grid"></div>
+  <div class="watch-spot" id="watchSpot"></div>
+
+  <div class="telemetry">
+    <div class="line">SYS//SENTINEL-CAM <span class="hot">v2.6</span></div>
+    <div class="line">FEED: <span id="feedStatus">SECURE</span></div>
+    <div class="line">CURSOR_X: <span id="tX">0000</span> &nbsp;CURSOR_Y: <span id="tY">0000</span></div>
+  </div>
+
+  <div class="intro-progress">
+    TRACE PROGRESS
+    <div class="bar"><i id="traceBar"></i></div>
+  </div>
+
+  <div class="cctv-rig">
+    <!-- wall mount plate + bracket arm (static) -->
+    <div class="wall-plate"></div>
+    <div class="bracket-arm"></div>
+
+    <div class="cctv" id="cctv">
+      <div class="cam-sway">
+        <div class="cam-group" id="camGroup">
+
+          <!-- camera body: real CSS 3D box (front/top/bottom/left/right faces) -->
+          <div class="cam-body">
+            <div class="face front"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+            <div class="face left"></div>
+            <div class="face right"></div>
+            <div class="face back"></div>
+          </div>
+
+          <!-- lens: layered cylinder built from stacked rings for real depth -->
+          <div class="lens-barrel">
+            <div class="lens-ring r1"></div>
+            <div class="lens-ring r2"></div>
+            <div class="lens-ring r3"></div>
+            <div class="lens-glass"></div>
+            <div class="lens-highlight"></div>
+          </div>
+
+          <!-- status LED, glossy sphere -->
+          <div class="led3d"></div>
+
+          <!-- rear cable stub -->
+          <div class="cam-cable"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cctv-label">CAM_04 // ROOFTOP-NE<br/>TRACKING TARGET</div>
+
+  <div id="footsteps-layer"></div>
+
+  <div class="intro-prompt" id="introPrompt">Trace the intrusion &nbsp;→</div>
+
+  <button class="intro-skip" id="skipIntro">SKIP INTRO ⏭</button>
+</div>
+
+<div class="flash" id="flash"></div>
+
+<!-- =========================================================
+     SITE
+     ========================================================= -->
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <div class="logo">root@karandeep<span class="blink">:~$</span></div>
+    <nav class="links" id="navLinks">
+      <a href="#about">whoami</a>
+      <a href="#arsenal">arsenal</a>
+      <a href="#operations">operations</a>
+      <a href="#cases">case_files</a>
+      <a href="#commendations">commendations</a>
+      <a href="#contact" class="nav-cta">connect</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="mainContent">
+
+  <!-- HERO -->
+  <section class="hero wrap" id="top">
+    <div>
+      <p class="hero-kicker mono">ACCESS GRANTED // CLEARANCE VERIFIED</p>
+      <h1><span class="glitch" data-text="KARANDEEP SINGH">KARANDEEP SINGH</span></h1>
+      <p class="status-line mono" id="typedRole">&nbsp;</p>
+      <p class="boot-line mono"><span class="ok">[OK]</span> recon &nbsp; <span class="ok">[OK]</span> exploitation &nbsp; <span class="ok">[OK]</span> reporting &nbsp; <span class="ok">[OK]</span> remediation</p>
+
+      <p class="summary">
+        Cybersecurity undergraduate specializing in <strong style="color:var(--text)">Penetration Testing &amp; Vulnerability Assessment (VAPT)</strong>,
+        with hands-on experience exploiting web application vulnerabilities aligned with the <strong style="color:var(--text)">OWASP Top 10</strong>.
+        Research intern at Amity University working on malware analysis, honeypot deployment, and keylogger detection —
+        fluent in Burp Suite, Nmap, Wireshark, Metasploit, and Kali Linux.
+      </p>
+
+      <div class="hero-actions">
+        <a href="Karandeep_Singh_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary">▹ Download Dossier</a>
+        <a href="#contact" class="btn btn-ghost">Establish Contact</a>
+      </div>
+
+      <div class="hero-stats">
+        <div><span class="num">10%</span><span class="label">Top of Batch</span></div>
+        <div><span class="num">3</span><span class="label">Internships</span></div>
+        <div><span class="num">98.77%</span><span class="label">ML Model Accuracy</span></div>
+        <div><span class="num">1st</span><span class="label">COMSOC Hacks '25</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / WHOAMI -->
+  <section id="about" class="wrap reveal">
+    <div class="section-head">
+      <span class="section-num mono">01.</span>
+      <h2>whoami</h2>
+      <span class="tag mono">SUBJECT PROFILE</span>
+      <div class="rule"></div>
+    </div>
+
+    <div class="about-grid">
+      <div class="id-card tilt">
+        <div class="cam-bar">
+          <span class="rec">REC ● CAM_04</span>
+          <span id="clockStamp">--:--:--</span>
+        </div>
+        <div class="id-photo">
+          <img src="profile.jpg" alt="Karandeep Singh — surveillance capture" />
+          <span class="id-corner tl"></span><span class="id-corner tr"></span>
+          <span class="id-corner bl"></span><span class="id-corner br"></span>
+          <span class="id-tag">IDENTITY VERIFIED ✓</span>
+        </div>
+        <div class="id-info">
+          <div class="row"><span>SUBJECT</span><b>K. SINGH</b></div>
+          <div class="row"><span>ROLE</span><b>PENTESTER / VAPT</b></div>
+          <div class="row"><span>BASE</span><b>MOHALI, PUNJAB</b></div>
+          <div class="row"><span>STATUS</span><b style="color:var(--green)">ACTIVE</b></div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <p>
+          I'm <strong>Karandeep Singh</strong>, a Computer Science Engineering undergraduate at
+          <strong>Amity University, Mohali</strong>, specializing in <strong>Cyber Security</strong> —
+          ranked in the <strong>top 10%</strong> of my batch. My focus sits at the offensive end of security:
+          breaking things on purpose, understanding how they fail, and writing that up like it matters —
+          because it does.
+        </p>
+        <p>
+          I've performed <strong>web application security testing aligned with the OWASP Top 10</strong>,
+          running full assessments from reconnaissance through exploitation — including
+          <strong> SQL Injection</strong> and <strong>IDOR</strong> — to demonstrate real paths to unauthorized data access.
+          As a Research Intern under <strong>Dr. Rakesh Sehgal</strong> at Amity University, I worked on
+          <strong> honeypot deployment</strong>, studied <strong>keylogger</strong> architecture and detection, and
+          strengthened my log analysis and monitoring workflows.
+        </p>
+        <p>
+          Outside pure offense, I build — full-stack platforms, ML-based fraud detection systems, and right now,
+          a production-grade <strong>AI-SOC alert triage pipeline</strong>. I like systems that watch, defend, and explain themselves.
+        </p>
+
+        <div class="about-quick">
+          <div class="qc"><div class="k">University</div><div class="v">Amity University, Mohali</div></div>
+          <div class="qc"><div class="k">Specialization</div><div class="v">Cyber Security</div></div>
+          <div class="qc"><div class="k">Graduating</div><div class="v">2027 (Expected)</div></div>
+          <div class="qc"><div class="k">Availability</div><div class="v">Open to Roles</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARSENAL / SKILLS -->
+  <section id="arsenal" class="wrap reveal">
+    <div class="section-head">
+      <span class="section-num mono">02.</span>
+      <h2>Arsenal</h2>
+      <span class="tag mono">TOOLS &amp; CAPABILITIES</span>
+      <div class="rule"></div>
+    </div>
+
+    <div class="arsenal-grid">
+      <div class="arsenal-card tilt">
+        <div class="head"><div class="icon">◎</div><h3>Offensive Security</h3></div>
+        <div class="tag-row">
+          <span class="tag">Penetration Testing</span><span class="tag">VAPT</span>
+          <span class="tag">OWASP Top 10</span><span class="tag">SQL Injection</span><span class="tag">IDOR</span>
+        </div>
+      </div>
+
+      <div class="arsenal-card tilt">
+        <div class="head"><div class="icon">⛊</div><h3>Security Operations</h3></div>
+        <div class="tag-row">
+          <span class="tag">Malware Analysis</span><span class="tag">Risk Assessment</span>
+          <span class="tag">Incident Analysis</span><span class="tag">Log Analysis</span><span class="tag">Network Protocol Analysis</span>
+        </div>
+      </div>
+
+      <div class="arsenal-card tilt">
+        <div class="head"><div class="icon">⌁</div><h3>Tooling</h3></div>
+        <div class="tag-row">
+          <span class="tag">Kali Linux</span><span class="tag">Burp Suite</span><span class="tag">Nmap</span>
+          <span class="tag">Wireshark</span><span class="tag">Metasploit</span><span class="tag">Maltego</span>
+        </div>
+      </div>
+
+      <div class="arsenal-card tilt">
+        <div class="head"><div class="icon">&lt;/&gt;</div><h3>Dev Stack</h3></div>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">PHP</span><span class="tag">MySQL</span>
+          <span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">HTML/CSS</span>
+        </div>
+      </div>
+
+      <div class="arsenal-card tilt">
+        <div class="head"><div class="icon">⌂</div><h3>Platform</h3></div>
+        <div class="tag-row">
+          <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span>
+        </div>
+      </div>
+
+      <div class="arsenal-card tilt">
+        <div class="head"><div class="icon">✓</div><h3>Certifications</h3></div>
+        <div class="tag-row">
+          <span class="tag">Cisco — Intro to Cybersecurity</span><span class="tag">Google — Networking Fundamentals</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPERATIONS / EXPERIENCE -->
+  <section id="operations" class="wrap reveal">
+    <div class="section-head">
+      <span class="section-num mono">03.</span>
+      <h2>Operations Log</h2>
+      <span class="tag mono">EXPERIENCE</span>
+      <div class="rule"></div>
+    </div>
+
+    <div class="oplog">
+      <div class="op-item">
+        <div class="ts mono">[ 2026-06 → 2026-07 ]</div>
+        <div class="top-row">
+          <div><h3>Application Development &amp; Security using Open Source Technologies</h3><span class="org">NITTTR Chandigarh</span></div>
+        </div>
+        <ul>
+          <li>Completed a 6-week industrial training programme run by the Talent Acquisition &amp; Skill Development Centre (TASDC), CSE Dept., NITTTR Chandigarh.</li>
+          <li>Built full-stack web applications end-to-end using PHP, MySQL, JavaScript, jQuery, HTML, CSS, and SQL — front-end, back-end logic, and relational database design.</li>
+          <li>Gained foundational security exposure while developing: secure query handling, input validation, and session management — an early bridge between dev and security.</li>
+        </ul>
+      </div>
+
+      <div class="op-item">
+        <div class="ts mono">[ 2025-01 → 2025-03 ]</div>
+        <div class="top-row">
+          <div><h3>Security Tester</h3><span class="org">Independent / Controlled Test Environments</span></div>
+        </div>
+        <ul>
+          <li>Performed web application security testing aligned with the OWASP Top 10, evaluating common enterprise attack vectors.</li>
+          <li>Conducted end-to-end assessments — reconnaissance, parameter manipulation, and exploitation of SQL Injection and IDOR — demonstrating real paths to unauthorized data access.</li>
+        </ul>
+      </div>
+
+      <div class="op-item">
+        <div class="ts mono">[ 2025-05 → 2025-07 ]</div>
+        <div class="top-row">
+          <div><h3>Research Intern</h3><span class="org">Amity University — under Dr. Rakesh Sehgal</span></div>
+        </div>
+        <ul>
+          <li>Worked on applied security research, including design and deployment of honeypots to study real-world attacker behavior and interaction patterns.</li>
+          <li>Studied keylogger architecture and operation, including detection techniques for hidden processes running under user privileges on Windows.</li>
+          <li>Strengthened practical log analysis and log generation skills as part of building detection and monitoring workflows.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE FILES / PROJECTS -->
+  <section id="cases" class="wrap reveal">
+    <div class="section-head">
+      <span class="section-num mono">04.</span>
+      <h2>Case Files</h2>
+      <span class="tag mono">PROJECTS</span>
+      <div class="rule"></div>
+    </div>
+
+    <div class="cases-grid">
+      <div class="case-card tilt">
+        <div class="glow"></div>
+        <div class="case-top"><span class="case-id mono">CASE // 01</span><span class="case-badge live mono">DEPLOYED</span></div>
+        <h3>PropEase</h3>
+        <div class="sub mono">Real Estate Listing &amp; Management Platform — BAAZ Properties</div>
+        <ul>
+          <li>Architected a full-scale, white-label real estate listing &amp; management platform — PropTech infrastructure for regional dealers across India.</li>
+          <li>Engineered an 11-table relational MySQL schema powering a public listings homepage, client portal, and dealer dashboard with full property CRUD and inquiry tracking.</li>
+          <li>Built a hidden, credential-protected admin panel for platform-wide oversight, separate from client/dealer interfaces.</li>
+          <li>Integrated Chart.js analytics dashboards and a Tinder-style swipeable property browsing experience with a login-gated conversion flow.</li>
+          <li>Used OpenStreetMap in place of Google Maps to work around local deployment constraints.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">JavaScript</span><span class="tag">Chart.js</span>
+        </div>
+      </div>
+
+      <div class="case-card tilt">
+        <div class="glow"></div>
+        <div class="case-top"><span class="case-id mono">CASE // 02</span><span class="case-badge live mono">98.77% ACCURACY</span></div>
+        <h3>AI-Scam Shield</h3>
+        <div class="sub mono">Fraud &amp; Phishing Detection — Oct 2025 – Present</div>
+        <ul>
+          <li>Built and trained an ML model on a real-world dataset of fraudulent SMS, phishing links, and UPI scam patterns.</li>
+          <li>Detects and analyzes suspicious URLs and fraud indicators in real time — before a user is affected.</li>
+          <li>Built for integration into downstream products, surfacing usage insights and consolidated fraud reports.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Fraud Detection</span>
+        </div>
+      </div>
+
+      <div class="case-card tilt" style="grid-column:1 / -1;">
+        <div class="glow"></div>
+        <div class="case-top"><span class="case-id mono">CASE // 03</span><span class="case-badge prog mono">IN PROGRESS</span></div>
+        <h3>AI-SOC Analyst</h3>
+        <div class="sub mono">Automated Alert Triage Pipeline — Jan 2026 – Present</div>
+        <ul>
+          <li>Designing a full alert triage pipeline ingesting security telemetry from Microsoft Defender, AWS CloudTrail, and Cloudflare.</li>
+          <li>Building normalization, deduplication, and correlation logic to turn raw alerts into prioritized incidents via a Python-based rules engine.</li>
+          <li>Architecting a 7-phase production build: ingestion → normalization → correlation → LLM-based enrichment → playbook matching → REST API → dashboard — backed by full test coverage and documentation.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Python</span><span class="tag">SOC Automation</span><span class="tag">LLM Enrichment</span><span class="tag">REST API</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENDATIONS -->
+  <section id="commendations" class="wrap reveal">
+    <div class="section-head">
+      <span class="section-num mono">05.</span>
+      <h2>Commendations</h2>
+      <span class="tag mono">ACHIEVEMENTS &amp; CERTS</span>
+      <div class="rule"></div>
+    </div>
+
+    <div class="comm-grid">
+      <div class="comm-card trophy">
+        <span class="cbadge">🏆 WINNER</span>
+        <h3>COMSOC Hacks 2025</h3>
+        <p>Competed at a national-level hackathon at Chandigarh University, presenting a cloud-based DDoS prevention strategy implemented on locally-run Apache servers.</p>
+      </div>
+
+      <div class="comm-card">
+        <div class="cert-list">
+          <div class="cert-item"><span class="cico">✓</span><span>Cisco — Introduction to Cybersecurity</span></div>
+          <div class="cert-item"><span class="cico">✓</span><span>Google — Networking Fundamentals</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="wrap reveal">
+    <div class="section-head">
+      <span class="section-num mono">06.</span>
+      <h2>Education</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="edu-card">
+      <div>
+        <h3>B.Tech — Computer Science Engineering (Cyber Security)</h3>
+        <div class="org">Amity University, Mohali, Punjab</div>
+        <div class="meta">Ranked among the top 10% of the batch</div>
+      </div>
+      <span class="duration">2023 – Present</span>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap reveal">
+    <div class="contact-box">
+      <p class="k mono">&lt; Establish Secure Channel /&gt;</p>
+      <h2>Let's talk security.</h2>
+      <p>Open to Software Engineering, VAPT, and SOC-focused roles. Reach out — every channel below is monitored.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:karandeep.work04@gmail.com">✉ Email</a>
+        <a class="btn btn-ghost" href="tel:+919041770857">☎ Call</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/karandeep-singh-65421b237" target="_blank" rel="noopener">in LinkedIn</a>
+        <a class="btn btn-ghost" href="Karandeep_Singh_Resume.pdf" target="_blank" rel="noopener">⬇ Dossier</a>
+      </div>
+      <div class="contact-terminal">
+        <div class="bar"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+        <div class="body">
+          <div><span class="p">$</span> whois karandeep</div>
+          <div>email&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: karandeep.work04@gmail.com</div>
+          <div>phone&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: +91-9041770857</div>
+          <div>location&nbsp;&nbsp;&nbsp;: Mohali, Punjab, India</div>
+          <div>status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <span style="color:var(--green)">open_to_work = true</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>designed &amp; secured by Karandeep Singh · Mohali, Punjab · session encrypted 🔒</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
